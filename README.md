@@ -2,7 +2,7 @@
 
 An interactive, self-paced staff-development course from Blackpool and The Fylde College. It teaches children's residential care staff to use AI tools safely and effectively for everyday tasks.
 
-**Live site:** https://kcameron25.github.io/prompting-for-care/
+**Live site:** https://kcameron25.github.io/Prompting-for-Care/
 
 ## What's inside
 1. Golden rules: safeguarding and data protection first
