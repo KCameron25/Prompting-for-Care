@@ -1,22 +1,21 @@
-# Prompting for Outstanding Care
+# AI for Outstanding Care
 
-An interactive, self-paced staff-development course from Blackpool and The Fylde College. It teaches children's residential care staff to use AI tools safely and effectively for everyday tasks.
+Interactive, self-paced courses from Blackpool and The Fylde College on using AI tools safely and effectively in children's residential care.
 
 **Live site:** https://kcameron25.github.io/Prompting-for-Care/
 
-## What's inside
-1. Golden rules: safeguarding and data protection first
-2. The CARE recipe: Context, Ask, Rules, Evaluate
-3. Prompt builder with a live safety check
-4. Scenario practice with a prompt checker
-5. Spot the risk quiz
-6. Prompt library
-7. Prompt challenges and "A day in the home" example prompts
+## Pathways
+| Pathway | For | Folder |
+|---|---|---|
+| **Staff:** Prompting for outstanding care | Residential support workers, senior and key workers | [`staff/`](staff/) |
+| **Manager:** Leading AI for outstanding care | Registered managers, deputies and senior leaders | [`managers/`](managers/) |
 
-Progress is saved in each learner's own browser (localStorage). No data is sent anywhere.
+The home page (`index.html`) lets learners choose their pathway. Each pathway has seven chapters, a prompt checker, a quiz, a prompt library, challenges and a completion certificate. Progress is saved separately for each pathway, in the learner's own browser (localStorage). No data is sent anywhere.
 
 ## Files
-- `index.html`: the whole course (HTML, CSS and JavaScript in one file)
+- `index.html`: pathway home page
+- `staff/index.html`: staff course
+- `managers/index.html`: manager course
 - `assets/logos/`: B&FC College, B&FC Group and Blackpool School of Computing logos
 
-This course supports, and never replaces, organisational data protection (UK GDPR), ICT and safeguarding policies.
+Guidance referenced: DfE and DHSC, *AI in social care* (2026), and Ofsted, *How Ofsted looks at AI during inspection and regulation*. These courses support, and never replace, organisational data protection (UK GDPR), ICT and safeguarding policies.

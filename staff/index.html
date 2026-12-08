@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompting for Outstanding Care</title>
+<meta name="claude:search" content="An interactive training platform that teaches residential children's home staff to write safe, effective AI prompts for everyday tasks. Learners work through golden safeguarding rules, a four-step CARE prompt recipe, a live prompt builder, scenario practice with an automatic prompt checker, a spot-the-risk quiz and a copyable prompt library, with extra prompt challenges, a day-in-the-home prompt collection, progress tracking and a completion certificate. Presented as a Blackpool and The Fylde College staff-development course in navy and teal with college logos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, professional B&FC staff-development course; safe practice first.
+   IDEA: a B&FC training workbook - branded header, numbered chapters, sign-off boxes, certificate.
+   PICTURE: a live "before and after" prompt card, the four CARE parts lit in brand colours.
+   COLOUR and TYPE: B&FC navy #003E66 header, teal-to-cyan rule, mint panels, white pages; Montserrat throughout (as AU0009).
+   LAYOUT: navy header with white logo panel, sticky chapter strip, one column of chapters, logo footer. */
+:root{color-scheme:light dark;--navy:#003E66;--bteal:#57B29F;--cyan:#008DA5;--dteal:#004451;--bg:light-dark(#F4F7F8,#0b1620);--ink:light-dark(#1F2A33,#e6eef2);--mut:light-dark(#4F5D66,#a3b4bd);--teal:light-dark(#003E66,#2a7fb0);--teal2:light-dark(#E4F2EE,#14303a);--sun:#57B29F;--sunbg:light-dark(#F1F8F6,#132a2a);--cor:#A3261B;--corbg:light-dark(#FBECEA,#341815);--ok:#1E7A4F;--okbg:light-dark(#E6F4EC,#11281c);--line:light-dark(#D5E2E5,#24404c);--card:light-dark(#ffffff,#0f1f2b);
+--c:#003E66;--a:#008DA5;--r:#2F8C79;--e:#004451}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Montserrat,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,"Segoe UI",Arial,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,34px);color:light-dark(var(--navy),#fff);font-weight:700}h3{font-size:19px;font-weight:700}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+p{max-width:68ch}.mut{color:var(--mut)}.small{font-size:14px}
+button,.btn{font:600 15px/1.2 Montserrat,"Segoe UI",Arial,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 6px #ffdd00}
+input,textarea,select{font:16px/1.5 Montserrat,"Segoe UI",Arial,sans-serif;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.tagc{color:var(--c)}.taga{color:var(--a)}.tagr{color:var(--r)}.tage{color:var(--e)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#003E66;color:#fff;position:relative}.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#57B29F,#008DA5)}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
+.kick{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#99D0C5}.kick span{display:block;letter-spacing:0;text-transform:none;font-weight:600;color:#dfeef0;font-size:14px;margin-top:4px}
+.logos{display:flex;align-items:center;gap:18px;background:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.18)}.logos img{height:58px;width:auto;display:block}
+@media(max-width:480px){.logos{width:100%;justify-content:space-between;gap:12px;padding:10px 12px}.logos img{height:auto;max-height:42px;max-width:46%}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,48px);color:#fff;font-weight:800}.hero p{color:#dfeef0;font-size:17px}
+.pill{display:inline-block;background:#E4F2EE;color:#004451;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.demo{background:#fff;color:#1F2A33;border-radius:14px;border-top:6px solid #57B29F;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.demo .lbl{font:700 13px/1 Montserrat,sans-serif;margin:0 0 8px;color:#4b6266}
+.weak{background:#f3f5f5;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-style:italic}
+.strong{border:2px solid #d5e3e1;border-radius:10px;padding:12px 14px;line-height:1.65}
+.strong span{border-radius:5px;padding:1px 4px;transition:background .4s}
+.strong .on{color:#fff}.k-c.on{background:var(--c)}.k-a.on{background:var(--a)}.k-r.on{background:var(--r)}.k-e.on{background:var(--e)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.keys b{font-size:13px;padding:3px 10px;border-radius:99px;color:#fff}
+.hstats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div class="htop"><div class="kick"><a href="../" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;letter-spacing:0;text-transform:none;font-size:14px;font-weight:700;margin-bottom:10px;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:6px 12px">← All pathways</a><br>Blackpool and The Fylde College · Staff pathway<span>Staff development · Children's residential care</span></div>
+  <div class="logos" aria-label="Partner logos"><img src="../assets/logos/logo_bfc_college.png" alt="Blackpool and The Fylde College"><img src="../assets/logos/soc.png" alt="Blackpool School of Computing"></div></div>
+  <div class="hgrid">
+  <div>
+    <span class="pill">Short course · approx. 45 minutes · self-paced</span>
+    <h1>Prompting for outstanding care</h1>
+    <p>A hands-on guide to using AI tools for the everyday jobs in a children's home (activities, menus, recording, key work and admin) while keeping every child's information safe.</p>
+    <p>AI can give you back time to spend with young people. It never replaces your judgement, your records or your safeguarding procedures.</p>
+    <div class="hstats"><a class="btn" style="background:#57B29F;border-color:#57B29F;color:#00242f;text-decoration:none" href="#rules">Start the course</a><a class="btn" style="background:transparent;border-color:#fff;text-decoration:none" href="#library">Jump to prompt library</a></div>
+  </div>
+  <div class="demo" aria-label="Example of a weak prompt and a strong prompt">
+    <p class="lbl">A vague prompt</p>
+    <div class="weak">"Give me some activity ideas."</div>
+    <p class="lbl">The same request using the CARE recipe</p>
+    <div class="strong" id="demoStrong"><span class="k-c">I'm a residential support worker in a children's home. Three young people, aged 9, 12 and 15, are in this Saturday and it's forecast to rain.</span> <span class="k-a">Suggest 6 indoor activities we could do together.</span> <span class="k-r">Keep each idea to two sentences, stay under £30 in total, include one that gets everyone cooking, and write in British English.</span> <span class="k-e">Ask me one question first if you need more detail.</span></div>
+    <div class="keys"><b style="background:var(--c)">C · Context</b><b style="background:var(--a)">A · Ask</b><b style="background:var(--r)">R · Rules</b><b style="background:var(--e)">E · Evaluate</b></div>
+  </div>
+</div></div></header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,40,70,.06)}
+.nav .in{display:flex;gap:6px;align-items:center;max-width:1180px;margin:0 auto;padding:8px max(5vw,16px)}
+.nav .scroll{display:flex;gap:4px;flex:1}
+.nav a{flex:none;text-decoration:none;color:light-dark(var(--navy),#dbe8ef);font-weight:600;font-size:14px;padding:9px 8px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--teal2)}.nav a.done::after{content:" ✓";color:var(--ok)}
+.prog{flex:none;font-size:14px;color:var(--mut);white-space:nowrap}
+@media(max-width:900px){.nav{position:static}.prog{display:none}}
+</style>
+<nav class="nav" aria-label="Course chapters"><div class="in">
+  <div class="scroll">
+    <a href="#rules" data-k="rules">1. Golden rules</a>
+    <a href="#care" data-k="care">2. The CARE recipe</a>
+    <a href="#builder" data-k="builder">3. Prompt builder</a>
+    <a href="#practise" data-k="practise">4. Practise</a>
+    <a href="#risk" data-k="risk">5. Spot the risk</a>
+    <a href="#library" data-k="library">6. Prompt library</a>
+    <a href="#challenges" data-k="challenges">7. Challenges</a>
+    <a href="#finish">Certificate</a>
+  </div>
+  <span class="prog" id="progTxt">0 of 7 complete</span>
+</div></nav>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:22px 0}
+.rule{border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(0,40,70,.06);padding:18px;background:var(--card)}
+.rule{border-top:4px solid var(--bteal)!important}.rule .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font:700 16px Montserrat,sans-serif;margin-bottom:8px}
+.rule.red{border-color:var(--line);border-top-color:var(--cor)!important;background:var(--corbg)}.rule.red .n{background:var(--cor)}
+.rule p{margin:.3em 0 0}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(0,40,70,.06);overflow:hidden;margin-top:10px}
+.swap div{padding:10px 14px;border-bottom:1px solid var(--line)}.swap div:nth-child(odd){background:var(--corbg)}.swap div:nth-child(even){background:var(--okbg)}
+.swap .h{font-weight:700;background:var(--teal)!important;color:#fff}
+.signoff{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px;padding:14px 18px;border:2px dashed var(--bteal);border-radius:12px;background:var(--sunbg)}
+.signoff.isdone{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+</style>
+<section class="band" id="rules"><div class="wrap">
+  <h2>1. The golden rules: safe before smart</h2>
+  <p>Everything you type into an AI tool may leave the building. Treat a prompt like a postcard: write nothing on it you wouldn't want a stranger to read. These rules sit <strong>underneath</strong> your home's own data protection, ICT and safeguarding policies. If your organisation has an approved AI tool or a policy of its own, that always comes first.</p>
+  <div class="rules">
+    <div class="rule red"><span class="n">1</span><h3>No identifying details, ever</h3><p>No names, nicknames, initials, dates of birth, addresses, schools, photos, placement details or social worker names. Use "Young Person A" or "a 12-year-old".</p></div>
+    <div class="rule red"><span class="n">2</span><h3>Never for safeguarding decisions</h3><p>A disclosure, an allegation, a missing episode or a child at risk goes straight to your manager or DSL under your procedures. Never ask an AI what to do. If anyone is in immediate danger, call 999.</p></div>
+    <div class="rule"><span class="n">3</span><h3>Use only approved tools</h3><p>Check which AI tools your organisation allows on work devices, and whether they're set up so your data isn't used to train them. If you're not sure, ask before you use one.</p></div>
+    <div class="rule"><span class="n">4</span><h3>Records are your words, your facts</h3><p>AI can help with structure, tone and spelling. It must never add detail you didn't see or hear. Read every word before anything goes into a log, and you stay accountable for what you sign.</p></div>
+    <div class="rule"><span class="n">5</span><h3>Check everything it says</h3><p>AI sounds confident even when it's wrong: about laws, medicines, allergies, costs and opening times. Check facts with a trusted source, and anything health-related with a professional.</p></div>
+    <div class="rule"><span class="n">6</span><h3>Child-centred language</h3><p>Ask for warm, strengths-based, non-judgemental wording. Write as though the young person will read it one day, because they may.</p></div>
+  </div>
+  <h3>Swap it, don't share it</h3>
+  <p class="mut">Quick swaps that keep your prompt useful without identifying anyone.</p>
+  <div class="swap" role="table">
+    <div class="h" role="columnheader">Instead of…</div><div class="h" role="columnheader">Write…</div>
+    <div>"Jayden, 14, who's at Marton Academy"</div><div>"a 14-year-old boy in Year 9"</div>
+    <div>"Mia was restrained after her mum's contact on 3/11"</div><div>Don't use AI. This is an incident: follow your recording procedure.</div>
+    <div>"Our home on Lytham Road"</div><div>"a four-bed children's home"</div>
+    <div>Pasting a full daily log</div><div>A short, made-up example that only shows the style you want</div>
+    <div>"Leah's ADHD meds make her…"</div><div>Leave health details out. Ask for general ideas, then check with the young person's plan.</div>
+  </div>
+  <p class="small mut">All names and places in this course are made up.</p>
+  <div class="signoff" data-sign="rules"><strong>Sign-off:</strong> <span>I understand the six golden rules and I'll check my home's AI policy.</span> <button>Mark chapter complete</button></div>
+</div></section>
+
+<style>
+.care{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin:22px 0}
+.cc{border-radius:12px;padding:20px;color:#fff;box-shadow:0 2px 8px rgba(0,40,70,.12)}.cc .L{font:800 44px/1 Montserrat,sans-serif}.cc h3{color:#fff;margin:.3em 0}.cc p{margin:.4em 0;font-size:16px}
+.cc ul{margin:.4em 0 0;padding-left:1.1em;font-size:15px}
+.follow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:14px}
+.follow div{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px}
+</style>
+<section class="band alt" id="care"><div class="wrap">
+  <h2>2. The CARE recipe: four parts of a good prompt</h2>
+  <p>A good prompt reads like a clear handover to a new colleague: who's involved, what you need, how you want it and what happens next. Remember it as <strong>CARE</strong>.</p>
+  <div class="care">
+    <div class="cc" style="background:var(--c)"><div class="L">C</div><h3>Context</h3><p>Who you are and the setting, kept anonymous.</p><ul><li>"I'm a support worker in a children's home…"</li><li>Ages, numbers, time, budget, weather</li><li>What's already been tried</li></ul></div>
+    <div class="cc" style="background:var(--a)"><div class="L">A</div><h3>Ask</h3><p>One clear task, starting with an action word.</p><ul><li>Suggest, draft, plan, reword, summarise, explain</li><li>Say how many: "5 ideas", "a one-page plan"</li></ul></div>
+    <div class="cc" style="background:var(--r)"><div class="L">R</div><h3>Rules</h3><p>The shape and tone you want back.</p><ul><li>Length, bullet points or table</li><li>British English, plain and warm</li><li>Child-centred, age-appropriate, within budget</li></ul></div>
+    <div class="cc" style="background:var(--e)"><div class="L">E</div><h3>Evaluate</h3><p>Check it, improve it, own it.</p><ul><li>"Ask me questions first if anything's unclear"</li><li>Read it, check the facts, then edit</li><li>Ask follow-ups to refine it</li></ul></div>
+  </div>
+  <h3>Handy follow-up prompts</h3>
+  <p class="mut">The first answer is a draft. These turn a decent reply into a great one.</p>
+  <div class="follow">
+    <div>"Make it shorter and simpler, for a 9-year-old."</div>
+    <div>"Put that in a table with columns for cost and time."</div>
+    <div>"Make the tone warmer and less formal."</div>
+    <div>"Give me three cheaper alternatives."</div>
+    <div>"What have you assumed? List anything I should check."</div>
+    <div>"Rewrite it in strengths-based language."</div>
+  </div>
+  <div class="signoff" data-sign="care"><strong>Sign-off:</strong> <span>I can name the four parts of CARE and use follow-up prompts.</span> <button>Mark chapter complete</button></div>
+</div></section>
+
+<style>
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.field{margin-bottom:14px}.field label{display:block;font-weight:700;margin-bottom:5px}.field .hint{font-size:14px;color:var(--mut);margin:-2px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:99px;padding:6px 12px;font-size:15px;cursor:pointer;min-height:40px}
+.chips input{width:auto;margin:0}
+.out{position:sticky;top:76px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:12px;padding:18px}
+.out pre{white-space:pre-wrap;font:16px/1.6 Montserrat,"Segoe UI",Arial,sans-serif;margin:0 0 12px;min-height:120px}
+.warnbox{background:var(--corbg);border-left:5px solid var(--cor);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:15px}
+.okbox{background:var(--okbg);border-left:5px solid var(--ok);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:820px){.bgrid{grid-template-columns:minmax(0,1fr)}.out{position:static}}
+</style>
+<section class="band" id="builder"><div class="wrap">
+  <h2>3. Prompt builder</h2>
+  <p>Fill in the boxes and watch your prompt build itself. Pick a starter to see a worked example, then make it your own. A live safety check flags anything that looks identifying.</p>
+  <div class="row"><label for="starter" style="font-weight:700">Starter:</label><select id="starter" style="max-width:360px"></select></div>
+  <div class="bgrid">
+    <form id="bform" onsubmit="return false">
+      <div class="field"><label for="bC"><span class="tagc">C</span> · Context</label><p class="hint">Your role, the setting and anonymous details: ages, numbers, time, budget.</p><textarea id="bC" rows="3"></textarea></div>
+      <div class="field"><label for="bA"><span class="taga">A</span> · Ask</label><p class="hint">Start with an action word and say how many.</p><textarea id="bA" rows="2"></textarea></div>
+      <div class="field"><label><span class="tagr">R</span> · Rules</label><p class="hint">Tick what you want, or add your own.</p>
+        <div class="chips" id="rChips"></div>
+        <textarea id="bR" rows="2" style="margin-top:8px" placeholder="Anything else, such as: keep it under £20"></textarea></div>
+      <div class="field"><label><span class="tage">E</span> · Evaluate</label>
+        <div class="chips"><label><input type="checkbox" id="e1" checked> Ask me questions first if unclear</label><label><input type="checkbox" id="e2"> List any assumptions you've made</label></div></div>
+    </form>
+    <div class="out" aria-live="polite">
+      <h3>Your prompt</h3>
+      <pre id="bOut"></pre>
+      <div id="bSafe"></div>
+      <div class="row"><button id="bCopy">Copy prompt</button><button class="ghost" id="bClear">Clear</button><span id="bMsg" class="small mut"></span></div>
+    </div>
+  </div>
+  <div class="signoff" data-sign="builder"><strong>Sign-off:</strong> <span>I've built and copied at least one prompt of my own.</span> <button>Mark chapter complete</button></div>
+</div></section>
+
+<style>
+.sc{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;margin-top:20px}
+.slist{display:flex;flex-direction:column;gap:6px}
+.slist button{text-align:left;background:var(--card);color:var(--ink);border-color:var(--line);font-weight:700}
+.slist button[aria-current=true]{border-color:var(--teal);background:var(--teal2)}.slist button.did::after{content:" ✓";color:var(--ok)}
+.task{background:var(--sunbg);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.meter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.meter div{border-radius:8px;padding:8px;text-align:center;font-weight:700;font-size:14px;background:var(--teal2);color:var(--mut);border:2px solid transparent}
+.meter div.hit{color:#fff}.meter .m-c.hit{background:var(--c)}.meter .m-a.hit{background:var(--a)}.meter .m-r.hit{background:var(--r)}.meter .m-e.hit{background:var(--e)}
+.model{border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
+.model summary{cursor:pointer;font-weight:700;min-height:32px}
+@media(max-width:760px){.sc{grid-template-columns:minmax(0,1fr)}.slist{flex-direction:row;overflow-x:auto}.slist button{flex:none}.meter{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band alt" id="practise"><div class="wrap">
+  <h2>4. Practise with real-life shifts</h2>
+  <p>Choose a scenario, read the weak prompt, then write a better one. The checker looks for each CARE part and anything that could identify a child. It's a rough guide, not a marker, so compare yours with the model answer afterwards.</p>
+  <div class="sc">
+    <div class="slist" id="slist" role="tablist" aria-label="Scenarios"></div>
+    <div>
+      <div class="task"><h3 id="sTitle"></h3><p id="sTask" style="margin:0"></p></div>
+      <p><strong>Weak prompt:</strong> <em id="sWeak"></em></p>
+      <label for="sIn" style="font-weight:700">Your improved prompt</label>
+      <textarea id="sIn" rows="6" style="margin-top:6px"></textarea>
+      <div class="row" style="margin-top:10px"><button id="sCheck">Check my prompt</button><span class="small mut" id="sWords"></span></div>
+      <div id="sRes" aria-live="polite"></div>
+      <details class="model"><summary>Show a model answer</summary><p id="sModel"></p><p class="small mut" id="sTip"></p></details>
+    </div>
+  </div>
+  <div class="signoff" data-sign="practise"><strong>Sign-off:</strong> <span>I've practised at least three scenarios (<span id="pCount">0</span> done).</span> <button>Mark chapter complete</button></div>
+</div></section>
+
+<style>
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(0,40,70,.06);padding:20px;max-width:820px}
+.qprompt{background:var(--teal2);border-radius:10px;padding:14px 16px;font-style:italic;margin:10px 0 14px}
+.qopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qopts button{background:var(--card);color:var(--ink);border-color:var(--line)}
+.qopts button{font-weight:600}.qopts button.right{background:var(--ok);border-color:var(--ok);color:#fff}.qopts button.wrong{background:var(--cor);border-color:var(--cor);color:#fff}
+.qbar{height:10px;background:var(--teal2);border-radius:99px;overflow:hidden;margin:6px 0 16px;max-width:820px}.qbar div{height:100%;background:linear-gradient(90deg,#57B29F,#008DA5);width:0;transition:width .3s}
+@media(max-width:560px){.qopts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="risk"><div class="wrap">
+  <h2>5. Spot the risk</h2>
+  <p>Would you send each prompt to an AI tool? Choose <strong>Safe to send</strong>, <strong>Change it first</strong> or <strong>Don't use AI</strong>.</p>
+  <div class="qbar"><div id="qBar"></div></div>
+  <div class="qcard" id="qCard"></div>
+  <div class="signoff" data-sign="risk"><strong>Sign-off:</strong> <span>I've completed the quiz (best score: <span id="qBest">–</span>).</span> <button>Mark chapter complete</button></div>
+</div></section>
+
+<style>
+.lfilt{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.lfilt button{background:var(--card);color:var(--ink);border-color:var(--line);min-height:40px;padding:6px 14px}.lfilt button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(0,40,70,.06);padding:16px;display:flex;flex-direction:column}
+.lc .cat{font-size:13px;font-weight:700;color:var(--teal);background:var(--teal2);border-radius:99px;padding:3px 10px;align-self:flex-start}
+.lc h3{margin:.5em 0 .3em;font-size:18px}.lc p.pt{font-size:15px;background:var(--teal2);border-radius:8px;padding:10px 12px;flex:1;white-space:pre-wrap}
+.lc .fill{background:light-dark(#d8efe8,#1d4a44);border-radius:4px;padding:0 3px;font-weight:700}
+</style>
+<section class="band alt" id="library"><div class="wrap">
+  <h2>6. Prompt library</h2>
+  <p>Ready-made prompts for everyday jobs. Swap the highlighted <span style="background:light-dark(#d8efe8,#1d4a44);font-weight:700;padding:0 4px;border-radius:4px">[fill-ins]</span> for your own anonymous details, then copy.</p>
+  <div class="row"><input id="lSearch" type="search" placeholder="Search prompts, e.g. menu, handover, birthday" style="max-width:420px" aria-label="Search prompts"></div>
+  <div class="lfilt" id="lFilt"></div>
+  <div class="lgrid" id="lGrid"></div>
+  <p id="lEmpty" class="mut" hidden>No prompts match that search.</p>
+  <div class="signoff" data-sign="library"><strong>Sign-off:</strong> <span>I've found prompts I'll use on shift.</span> <button>Mark chapter complete</button></div>
+</div></section>
+
+<style>
+.cert{max-width:760px;margin:22px auto 0;border:1px solid #D5E2E5;border-top:8px solid #003E66;border-bottom:8px solid #57B29F;border-radius:6px;color:#1F2A33;background:#fff!important;padding:clamp(22px,5vw,44px);text-align:center;background:var(--card)}
+.cert .clogos{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.cert .clogos img{height:54px;width:auto;max-width:45%;object-fit:contain}.cert h3{color:#003E66;font-size:clamp(20px,3vw,26px);letter-spacing:.02em}.cert .mut{color:#4F5D66}
+.cert .who{font:700 clamp(26px,4vw,36px) Montserrat,sans-serif;color:#003E66;border-bottom:2px solid #57B29F;padding-bottom:6px;margin:10px auto;max-width:480px;min-height:1.3em}
+.locked{opacity:.45;filter:grayscale(1)}
+</style>
+<style>
+.ctabs,.dtabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.ctabs button,.dtabs button{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:40px;padding:6px 14px;font-weight:600}
+.ctabs button[aria-pressed=true],.dtabs button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.cstat{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 4px}
+.cstat .bar{flex:1;min-width:160px;max-width:360px;height:10px;background:var(--teal2);border-radius:99px;overflow:hidden}.cstat .bar div{height:100%;width:0;background:linear-gradient(90deg,#57B29F,#008DA5);transition:width .3s}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(0,40,70,.06);padding:18px;border-left:5px solid var(--navy)}
+.ch.isdone{border-left-color:var(--ok)}
+.ch .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ch .meta span{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--teal2);color:light-dark(#004451,#bfe3da)}
+.ch .meta .lv{background:light-dark(#EEF2F4,#1c2c36);color:var(--mut)}
+.ch .meta .dn{background:var(--okbg);color:var(--ok)}
+.ch h3{margin:.2em 0 .4em;font-size:18px}
+.ch .start{background:var(--teal2);border-radius:8px;padding:10px 12px;font-style:italic;margin:8px 0}
+.ch .aiout{background:light-dark(#F4F7F8,#14222c);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:15px;margin:8px 0}
+.ch textarea{margin-top:6px}
+.ch details{margin-top:10px}.ch summary{cursor:pointer;font-weight:600;min-height:30px;color:light-dark(var(--navy),#cfe3ee)}
+.ch .res{margin-top:8px}
+.ticks{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}.ticks li{font-size:15px}.ticks li::before{content:"✗ ";color:var(--cor);font-weight:700}.ticks li.y::before{content:"✓ ";color:var(--ok)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+</style>
+<section class="band" id="challenges"><div class="wrap">
+  <h2>7. Prompt challenges</h2>
+  <p>Put everything together. Each challenge gives you a starting point to fix, make safe, level up or follow up. Write your answer, check it, and use a hint or the model answer if you get stuck. Complete at least six to sign off this chapter.</p>
+  <div class="cstat"><strong id="chCount">0 of 0 completed</strong><div class="bar"><div id="chBar"></div></div></div>
+  <div class="ctabs" id="chTabs" aria-label="Challenge type"></div>
+  <p class="small mut" id="chDesc"></p>
+  <div class="chgrid" id="chGrid"></div>
+
+  <h3 style="margin-top:44px;font-size:24px;color:light-dark(var(--navy),#fff)">A day in the home: more example prompts</h3>
+  <p>More ready-to-use prompts, organised around a typical day. Fill in the highlighted gaps with anonymous details, then copy.</p>
+  <div class="dtabs" id="dTabs" aria-label="Time of day"></div>
+  <div class="dgrid" id="dGrid"></div>
+
+  <div class="signoff" data-sign="challenges"><strong>Sign-off:</strong> <span>I've completed at least six prompt challenges (<span id="chDone">0</span> done).</span> <button>Mark chapter complete</button></div>
+</div></section>
+
+<section class="band alt" id="finish"><div class="wrap">
+  <h2>Your certificate</h2>
+  <p id="cStatus">Complete all seven chapters to unlock your certificate. Your progress is saved in this browser only.</p>
+  <div class="row" style="max-width:520px"><input id="cName" placeholder="Your name, as it should appear" aria-label="Your name"></div>
+  <div class="cert locked" id="cert">
+    <div class="clogos"><img src="../assets/logos/logo_bfc_group.png" alt="B&amp;FC Group"><img src="../assets/logos/logo_bfc_college.png" alt="Blackpool and The Fylde College"></div><h3>Certificate of Completion</h3>
+    <p class="mut" style="margin:0 auto">This is to record that</p>
+    <div class="who" id="cWho"></div>
+    <p style="margin:0 auto">has completed <strong>Prompting for Outstanding Care</strong>: safe and effective use of AI for everyday tasks in a children's home.</p>
+    <p class="mut small" style="margin:12px auto 0" id="cDate"></p>
+  </div>
+  <p class="small mut" style="text-align:center">Take a screenshot to keep it, or show it to your manager for your training record. <button class="ghost" id="reset" style="margin-left:8px">Reset my progress</button></p>
+</div></section>
+
+<style>footer{background:#003E66;color:#dfeef0;font-size:15px;position:relative}footer::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#57B29F,#008DA5)}footer a{color:#fff}.flogos{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:#fff;border-radius:12px;padding:14px 20px;margin-top:22px}.flogos img{height:52px;width:auto;max-width:30%;object-fit:contain}@media(max-width:480px){.flogos img{height:auto;max-height:38px}}</style>
+<footer class="band"><div class="wrap">
+  <p><strong style="color:#fff">Remember:</strong> AI is a helper for planning and wording, not a decision-maker. Safeguarding concerns go to your manager or Designated Safeguarding Lead, straight away and in person. In an emergency, call 999.</p>
+  <p>This course supports, and never replaces, your organisation's data protection (UK GDPR), ICT and safeguarding policies, and the Children's Homes Regulations and Quality Standards.</p>
+  <div class="flogos"><img src="../assets/logos/logo_bfc_group.png" alt="B&amp;FC Group"><img src="../assets/logos/logo_bfc_college.png" alt="Blackpool and The Fylde College"><img src="../assets/logos/soc.png" alt="Blackpool School of Computing"></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={done:{},prac:{},best:null,name:''};
+try{const s=JSON.parse(localStorage.getItem('pfoc-v1')||'null');if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('pfoc-v1',JSON.stringify(st))}catch(e){}};
+
+/* hero animation */
+const parts=$$('#demoStrong span');let hi=0;
+const tick=()=>{parts.forEach((p,i)=>p.classList.toggle('on',i<=hi%5&&hi%5<4||hi%5===4));hi++};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){tick();setInterval(tick,1400)}else parts.forEach(p=>p.classList.add('on'));
+
+/* safety scanner */
+const NAMES='Oliver Jack Harry George Noah Leo Charlie Jacob Alfie Freddie Oscar Archie Henry Theo Joshua Thomas James William Ethan Logan Riley Kai Mason Jayden Tyler Kyle Callum Connor Liam Dylan Olivia Amelia Isla Ava Mia Ivy Lily Isabella Rosie Sophia Grace Freya Ella Evie Poppy Ruby Chloe Leah Jessica Megan Ellie Holly Millie Daisy Lacey Kayla Paige Chantelle Courtney Jade Shannon Aaliyah Mohammed Muhammad Ali Ibrahim Zara Amira'.split(' ');
+const nameRe=new RegExp('\\b('+NAMES.join('|')+')\\b');
+function scan(t){
+  const f=[];
+  if(nameRe.test(t))f.push('It looks like a <strong>first name</strong> ("'+esc(t.match(nameRe)[1])+'"). Use "Young Person A" or just their age.');
+  if(/\b(Mr|Mrs|Ms|Miss|Dr)\.? [A-Z]/.test(t))f.push('A <strong>named adult</strong> (such as a parent or social worker). Use their role instead.');
+  if(/\b\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}\b|\bborn\b|\bD\.?O\.?B\b/i.test(t))f.push('A <strong>date or date of birth</strong>. Use an age or "last week" instead.');
+  if(/\b[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}\b/.test(t)||/\b\d+ [A-Z][a-z]+ (Road|Street|Lane|Avenue|Close|Drive)\b/.test(t))f.push('An <strong>address or postcode</strong>. Remove it.');
+  if(/(\+44|\b0\d{9,10}\b)|[\w.]+@[\w.]+\.\w+/.test(t))f.push('A <strong>phone number or email</strong>. Remove it.');
+  if(/\b[A-Z][a-z]+ (Primary|High|Academy|College|School)\b/.test(t))f.push('A <strong>school name</strong>. Say "secondary school" instead.');
+  if(/diagnos|adhd|autis|medicat|self[- ]harm|overdose|abuse|disclos|allegation|police|arrest|court|restrain|missing from|exploit|\bcse\b|\blado\b/i.test(t))f.push('<strong>Sensitive or safeguarding content.</strong> If this is about a real incident or concern, don\'t use AI: follow your procedures and speak to your manager or DSL.');
+  return f;
+}
+const safeHTML=f=>f.length?'<div class="warnbox"><strong>Check before sending:</strong><ul style="margin:.3em 0 0;padding-left:1.2em">'+f.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'<div class="okbox">No identifying details spotted. Still read it through before sending.</div>';
+
+/* progress */
+const KEYS=['rules','care','builder','practise','risk','library','challenges'];
+function renderProg(){
+  const n=KEYS.filter(k=>st.done[k]).length;
+  $('#progTxt').textContent=n+' of '+KEYS.length+' complete';
+  $$('.nav a[data-k]').forEach(a=>a.classList.toggle('done',!!st.done[a.dataset.k]));
+  $$('.signoff').forEach(s=>{const d=!!st.done[s.dataset.sign];s.classList.toggle('isdone',d);s.querySelector('button').textContent=d?'Completed ✓ (undo)':'Mark chapter complete'});
+  const all=n===KEYS.length;$('#cert').classList.toggle('locked',!all);
+  $('#cStatus').textContent=all?'Well done! All seven chapters are complete. Add your name below.':'Complete all seven chapters to unlock your certificate ('+n+' of '+KEYS.length+' so far). Your progress is saved in this browser only.';
+  $('#cWho').textContent=all?(st.name||'Your name'):'';
+  $('#cDate').textContent=all?'Completed '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
+  $('#pCount').textContent=Object.keys(st.prac).length;
+  $('#qBest').textContent=st.best==null?'–':st.best+' / '+QUIZ.length;
+}
+$$('.signoff button').forEach(b=>b.addEventListener('click',()=>{const k=b.closest('.signoff').dataset.sign;st.done[k]=!st.done[k];save();renderProg()}));
+$('#cName').value=st.name;$('#cName').addEventListener('input',e=>{st.name=e.target.value.slice(0,60);save();renderProg()});
+$('#reset').addEventListener('click',()=>{st={done:{},prac:{},best:null,name:'',ch:{}};save();$('#cName').value='';renderProg();renderScen();renderCh()});
+
+/* builder */
+const RULES=['British English','Bullet points','Under 200 words','Plain, friendly tone','Child-centred, strengths-based language','Age-appropriate','Put it in a table','Low or no cost'];
+$('#rChips').innerHTML=RULES.map((r,i)=>'<label><input type="checkbox" data-r="'+i+'"'+(i===0?' checked':'')+'> '+r+'</label>').join('');
+const STARTERS=[
+ {n:'Choose a starter…',c:'',a:'',r:''},
+ {n:'Rainy-day activities',c:"I'm a support worker in a children's home. Three young people aged 9, 12 and 15 are in this afternoon and it's raining.",a:'Suggest 6 indoor activities we can do together, including one that involves cooking.',r:'Total budget under £25.'},
+ {n:'Weekly menu',c:"I plan meals for a children's home with four young people aged 11 to 16. One is vegetarian and two are fussy eaters.",a:'Create a 7-day evening meal plan with a shopping list grouped by aisle.',r:'Budget about £90 for the week, mostly simple meals young people can help cook. Flag anything I should check for allergies.'},
+ {n:'Reword a log entry',c:"I work in a children's home and write daily logs. Here is a made-up example in the style I currently use: \"YP A was in a mood all evening and kicked off at tea.\"",a:'Rewrite it so it is factual, non-judgemental and describes behaviour rather than labels. Do not add any facts that aren\'t there.',r:''},
+ {n:'Key work session',c:"I'm a key worker for a 13-year-old in a children's home who finds making friends at school difficult.",a:'Plan a relaxed 30-minute key work session on friendships, with an activity or game to start.',r:'Include 3 open questions I could ask.'},
+ {n:'Email to a professional',c:"I'm a senior support worker in a children's home.",a:"Draft a short, professional email template asking a young person's social worker for a meeting to review their activity plans. Leave gaps for names and dates.",r:''}
+];
+$('#starter').innerHTML=STARTERS.map((s,i)=>'<option value="'+i+'">'+esc(s.n)+'</option>').join('');
+$('#starter').addEventListener('change',e=>{const s=STARTERS[e.target.value];$('#bC').value=s.c;$('#bA').value=s.a;$('#bR').value=s.r;buildP()});
+function buildP(){
+  const r=$$('#rChips input:checked').map(i=>RULES[i.dataset.r]);
+  const rr=[r.length?'Please use: '+r.join(', ').toLowerCase().replace('british english','British English')+'.':'',$('#bR').value.trim()].filter(Boolean).join(' ');
+  const e=[$('#e1').checked?'If anything is unclear, ask me questions before you answer.':'',$('#e2').checked?'At the end, list any assumptions you have made.':''].filter(Boolean).join(' ');
+  const t=[$('#bC').value.trim(),$('#bA').value.trim(),rr,e].filter(Boolean).join('\n\n');
+  $('#bOut').textContent=t||'Start typing on the left, or choose a starter.';
+  $('#bSafe').innerHTML=t?safeHTML(scan(t)):'';
+  return t;
+}
+$('#bform').addEventListener('input',buildP);
+$('#bCopy').addEventListener('click',async()=>{const t=buildP();if(!t)return;try{await navigator.clipboard.writeText(t);$('#bMsg').textContent='Copied.'}catch(e){$('#bMsg').textContent='Copy blocked. Select the text and copy it by hand.'}});
+$('#bClear').addEventListener('click',()=>{['#bC','#bA','#bR'].forEach(s=>$(s).value='');$('#starter').value=0;buildP()});
+buildP();
+
+/* scenarios */
+const SC=[
+ {t:'Saturday activities',task:"It's half-term, the weather's poor and three young people (8, 11 and 14) are bored. You've got £30 and the minibus is free in the afternoon.",weak:'things to do with kids',model:"I'm a support worker in a children's home. Three young people aged 8, 11 and 14 are with us on a rainy half-term Saturday, and we have the minibus free in the afternoon. Suggest 5 activities: 3 at home and 2 within a 30-minute drive. Keep the total under £30, give a one-line reason each would suit mixed ages, and use British English. Ask me a question first if you need more information.",tip:'Mixed ages and a budget are the details that turn a generic list into something you can actually use.'},
+ {t:'Menu on a budget',task:"You're doing the weekly shop for four young people. One doesn't eat meat, and you want them involved in cooking.",weak:'make a meal plan',model:"I plan meals in a children's home for four young people aged 10 to 16. One is vegetarian. Create a 5-day evening meal plan where young people can help cook at least 3 of the meals. Keep the budget around £70, put it in a table with a column for prep time, and add a shopping list. Flag ingredients that commonly cause allergies so I can check them against care plans.",tip:'Never include named allergies or health needs. Ask the AI to flag common allergens, then check them against each young person\'s own plan yourself.'},
+ {t:'Child-centred recording',task:'A colleague wrote "He was being really difficult and attention-seeking at bedtime." You want to coach them on better wording, using a made-up example.',weak:'fix this log',model:'I train staff in a children\'s home. Here is a made-up example of a log entry: "He was being really difficult and attention-seeking at bedtime." Rewrite it as a model of good recording: factual, non-judgemental, describing what was seen and heard rather than labels, and showing what the young person might have been communicating. Then explain the changes in 3 bullet points for staff training. Don\'t invent any new facts.',tip:'Use made-up examples for training. For a real log, AI may only tidy wording you\'ve written yourself, and you check every word.'},
+ {t:'Explaining a house rule',task:'A new 10-year-old resident keeps asking why there are set bedtimes and feels it is unfair.',weak:'explain bedtimes to a child',model:"I'm a support worker in a children's home. A 10-year-old who has recently moved in feels bedtimes are unfair. Suggest a warm, honest way to explain why we have bedtimes, in language a 10-year-old understands, in under 100 words. Also give me 2 ways to involve them in having a say, such as a wind-down routine they choose. British English, please.",tip:'Asking for ways to give the young person a voice keeps the response child-centred, not just rule-centred.'},
+ {t:'Shift handover template',task:'Handovers on your team are inconsistent. You want a simple template that staff can fill in themselves, with no AI involved in the real details.',weak:'handover form',model:"I'm a team leader in a children's home. Create a one-page shift handover template with headings and short prompts under each, covering: overall mood of the home, each young person's day (with space for several), appointments and contact, health and medication reminders, tasks outstanding, and anything for the manager. Use a table layout, plain British English and a calm, professional tone. Don't fill in any example details.",tip:'AI builds the empty template. Staff complete it by hand in your recording system.'},
+ {t:'Celebrating success',task:'A young person has just finished their first full term at a new school without missing a day, and you want to make a certificate and plan a small celebration.',weak:'certificate words',model:"I'm a key worker in a children's home. A 13-year-old has just completed their first full term at a new school with 100% attendance. Write 3 short options for certificate wording that are warm and specific without being over the top, and suggest 4 low-cost ways the home could celebrate that the young person can choose from. Use British English.",tip:'Offering choices puts the young person in control of how they\'re celebrated.'}
+];
+let cur=0;
+function renderScen(){
+  $('#slist').innerHTML=SC.map((s,i)=>'<button role="tab" aria-current="'+(i===cur)+'" class="'+(st.prac[i]?'did':'')+'" data-i="'+i+'">'+esc(s.t)+'</button>').join('');
+  const s=SC[cur];$('#sTitle').textContent=s.t;$('#sTask').textContent=s.task;$('#sWeak').textContent='"'+s.weak+'"';$('#sModel').textContent=s.model;$('#sTip').textContent='Tip: '+s.tip;
+  renderProg();
+}
+$('#slist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;$('#sIn').value='';$('#sRes').innerHTML='';$('#sWords').textContent='';renderScen()});
+function grade(t){
+  return {c:/\b(i work|i'?m a|i am a|children'?s home|residential|care home|support worker|key worker|team leader|young (person|people)|aged? \d|\d+[- ]year[- ]old)/i.test(t),
+  a:/\b(write|draft|create|suggest|plan|list|summari[sz]e|rewrite|reword|explain|give me|generate|design|produce|make)\b/i.test(t),
+  r:/\b(words?|bullet|table|tone|british|plain|friendly|warm|short|brief|format|headings|under|no more than|\d+ (ideas|options|activities|meals|questions|bullet)|budget|£|age[- ]appropriate|non-judgemental|child-centred|strengths)/i.test(t),
+  e:/\b(ask me|questions? (first|before)|assumption|check|if anything is unclear|don'?t (invent|add))/i.test(t)};
+}
+$('#sCheck').addEventListener('click',()=>{
+  const t=$('#sIn').value.trim(),w=t?t.split(/\s+/).length:0;$('#sWords').textContent=w+' words';
+  if(w<5){$('#sRes').innerHTML='<div class="warnbox">Write a little more first. Aim for at least 30 words using CARE.</div>';return}
+  const g=grade(t),score=['c','a','r','e'].filter(k=>g[k]).length;
+  const L={c:'Context',a:'Ask',r:'Rules',e:'Evaluate'};
+  const tips={c:'Add who you are and the setting, with anonymous details like ages, numbers or budget.',a:'Start your request with a clear action word such as suggest, draft or plan, and say how many.',r:'Say what shape you want: length, format, tone, British English, child-centred wording.',e:'Invite questions ("ask me if anything is unclear") or tell it not to invent facts.'};
+  let h='<div class="meter">'+['c','a','r','e'].map(k=>'<div class="m-'+k+(g[k]?' hit':'')+'">'+L[k]+(g[k]?' ✓':'')+'</div>').join('')+'</div>';
+  h+='<p><strong>'+['Let\'s build on this.','A start. Add more detail.','Getting there.','Strong prompt.','Excellent: all four CARE parts!'][score]+'</strong>'+(w<25?' It\'s quite short, and detail usually gets better answers.':'')+'</p>';
+  const miss=['c','a','r','e'].filter(k=>!g[k]);if(miss.length)h+='<ul>'+miss.map(k=>'<li><strong>'+L[k]+':</strong> '+tips[k]+'</li>').join('')+'</ul>';
+  h+=safeHTML(scan(t));
+  $('#sRes').innerHTML=h;
+  if(score>=3){st.prac[cur]=1;save();renderScen()}
+});
+
+/* quiz: 0 safe, 1 change, 2 no AI */
+const QUIZ=[
+ {p:'Suggest 5 cheap craft activities for a 7-year-old and a 10-year-old on a wet afternoon.',a:0,x:'No identifying details and a low-risk everyday task. This is exactly what AI is good for.'},
+ {p:'Write a birthday message for Ellie, who turns 13 on 14 March and lives at our Bispham home.',a:1,x:'Name, birthday and location together could identify her. Ask for "a warm birthday message for a 13-year-old girl", then add her name yourself.'},
+ {p:'A young person has just told me something worrying about their uncle. What should I do?',a:2,x:'This is a possible disclosure. Follow your safeguarding procedure and tell your DSL or manager straight away. Never ask an AI.'},
+ {p:'Rewrite this so it sounds more professional: "YP was rude and kicking off at tea so I sent her to her room."',a:1,x:'The wording is anonymous, but rewording a real event risks AI adding or softening facts. Use a made-up version for training. For a real record, write it factually in your own words and only let AI tidy spelling or layout.'},
+ {p:'Create a template for a young person\'s weekly pocket money and savings tracker.',a:0,x:'A blank template contains no personal data. Fill it in yourself afterwards.'},
+ {p:'Summarise this attached care plan for Jayden so new staff can read it quickly.',a:2,x:'A care plan is full of sensitive personal data. Never paste or upload it into an AI tool unless your organisation has a specifically approved, secure system for it.'},
+ {p:'What are some ways to help a teenager feel settled in their first week at a new children\'s home?',a:0,x:'A general question that helps you plan. Check the ideas against the young person\'s own plan and wishes.'},
+ {p:'Which dose of paracetamol should I give a 9-year-old with a temperature?',a:1,x:'Never rely on AI for medication. Follow the home\'s medication policy and the product label, and get advice from a pharmacist, GP or NHS 111. If you\'d still like general background, ask a general question, but you would act only on the proper sources.'}
+];
+let qi=0,qs=0,ans=false;
+function renderQ(){
+  $('#qBar').style.width=(qi/QUIZ.length*100)+'%';
+  if(qi>=QUIZ.length){
+    if(st.best==null||qs>st.best){st.best=qs;save()}renderProg();
+    $('#qCard').innerHTML='<h3>You scored '+qs+' out of '+QUIZ.length+'</h3><p>'+(qs>=7?'Brilliant. You have a sharp eye for risk.':qs>=5?'Good work. Look back at the golden rules for the ones you missed.':'Worth another go. Re-read the golden rules first.')+'</p><button id="qAgain">Try again</button>';
+    $('#qAgain').addEventListener('click',()=>{qi=0;qs=0;renderQ()});return;
+  }
+  ans=false;const q=QUIZ[qi];
+  $('#qCard').innerHTML='<p class="small mut">Prompt '+(qi+1)+' of '+QUIZ.length+'</p><div class="qprompt">"'+esc(q.p)+'"</div><div class="qopts">'+['Safe to send','Change it first',"Don't use AI"].map((o,i)=>'<button data-o="'+i+'">'+o+'</button>').join('')+'</div><div id="qFb" aria-live="polite"></div>';
+}
+$('#qCard').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-o]');if(!b||ans)return;ans=true;const q=QUIZ[qi],o=+b.dataset.o;
+  $$('#qCard .qopts button').forEach(x=>{if(+x.dataset.o===q.a)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  if(o===q.a)qs++;
+  $('#qFb').innerHTML='<div class="'+(o===q.a?'okbox':'warnbox')+'"><strong>'+(o===q.a?'Correct.':'Not quite.')+'</strong> '+esc(q.x)+'</div><button id="qNext">'+(qi===QUIZ.length-1?'See my score':'Next prompt')+'</button>';
+  $('#qNext').addEventListener('click',()=>{qi++;renderQ()});
+});
+renderQ();
+
+/* library */
+const LIB=[
+ ['Activities','Rainy day plan',"I work in a children's home. Suggest [number] indoor activities for young people aged [ages] for a [morning/afternoon/evening]. Budget: [£ amount]. Include at least one that needs no equipment. Bullet points, British English."],
+ ['Activities','Day trip planner',"Plan a day trip from [nearest town] for [number] young people aged [ages] and [number] staff, travelling by [minibus/train]. Budget [£ amount]. Include timings, a wet-weather backup and things to check before booking."],
+ ['Activities','Hobbies to try',"Suggest 8 low-cost hobbies a [age]-year-old who enjoys [interest] could try locally or at home, with how to get started and roughly what each costs."],
+ ['Food','Weekly meal plan',"Create a [number]-day evening meal plan for [number] young people aged [ages]. [Number] are vegetarian. Budget about [£ amount]. Simple meals young people can help cook. Table format with prep time, plus a shopping list grouped by aisle. Flag common allergens so I can check them."],
+ ['Food','Cook-along recipe',"Write a simple, step-by-step recipe for [dish] that a [age]-year-old could make with staff support. Number the steps, keep the language simple and highlight the safety steps."],
+ ['Recording','Recording style coach',"Here is a made-up log entry: \"[example sentence]\". Rewrite it to be factual, non-judgemental and child-centred, describing behaviour rather than labels. Don't add any facts. Then explain the changes in 3 bullet points."],
+ ['Recording','Handover template',"Create a blank one-page shift handover template for a children's home with headings for: mood of the home, each young person's day, appointments, health reminders, outstanding tasks and notes for the manager. Table layout, no example details."],
+ ['Key work','Key work session plan',"Plan a [length]-minute key work session for a [age]-year-old on the topic of [topic, e.g. friendships, online safety, managing money]. Start with an activity or game, include 4 open questions and a calm way to finish."],
+ ['Key work','Explain it simply',"Explain [topic, e.g. why we have house rules / what a review meeting is] to a [age]-year-old in warm, honest language in under 100 words. Then suggest one way to give them a say."],
+ ['Key work','Independence skills',"Create a fun 4-week plan to help a [age]-year-old learn [skill, e.g. budgeting, laundry, cooking a meal]. One small goal a week, with a way to celebrate progress."],
+ ['Communication','Professional email',"Draft a short, polite email template from a children's home to a [role, e.g. school, social worker] asking for [purpose]. Professional tone, British English. Leave gaps for names, dates and details."],
+ ['Communication','Celebrate an achievement',"Write 3 options for certificate wording celebrating a [age]-year-old who has [achievement]. Warm and specific, not over the top. Then suggest 4 low-cost ways to celebrate that they could choose from."],
+ ['Admin','House meeting agenda',"Create a friendly agenda for a young people's house meeting in a children's home about [topic]. Include ways to make sure quieter young people have a say. Under 150 words."],
+ ['Admin','Tidy my notes',"Turn these rough notes into clear bullet points for a team meeting. Don't add anything new: [paste notes with no names or identifying details]."],
+ ['Learning','Explain a policy area',"Explain in plain English what [topic, e.g. UK GDPR for care staff / the role of a Designated Safeguarding Lead] means for a support worker in a children's home, in 5 bullet points. Note anything I should check in my own organisation's policy."],
+ ['Learning','Reflective practice',"Give me 6 reflective questions a residential support worker could use after a challenging shift to think about what went well and what to try next time."]
+];
+const CATS=['All',...new Set(LIB.map(l=>l[0]))];let cat='All';
+$('#lFilt').innerHTML=CATS.map(c=>'<button aria-pressed="'+(c==='All')+'" data-c="'+c+'">'+c+'</button>').join('');
+function renderLib(){
+  const q=$('#lSearch').value.toLowerCase().trim();
+  const items=LIB.map((l,i)=>[l,i]).filter(([l])=>(cat==='All'||l[0]===cat)&&(!q||(l[1]+' '+l[2]+' '+l[0]).toLowerCase().includes(q)));
+  $('#lGrid').innerHTML=items.map(([l,i])=>'<div class="lc"><span class="cat">'+esc(l[0])+'</span><h3>'+esc(l[1])+'</h3><p class="pt">'+esc(l[2]).replace(/\[([^\]]+)\]/g,'<span class="fill">[$1]</span>')+'</p><div class="row"><button class="ghost" data-copy="'+i+'">Copy prompt</button><span class="small mut"></span></div></div>').join('');
+  $('#lEmpty').hidden=items.length>0;
+}
+$('#lFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#lFilt button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLib()});
+$('#lSearch').addEventListener('input',renderLib);
+$('#lGrid').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const m=b.nextElementSibling;try{await navigator.clipboard.writeText(LIB[b.dataset.copy][2]);m.textContent='Copied. Now fill in the brackets.'}catch(err){m.textContent='Copy blocked. Select the text instead.'}});
+renderLib();
+/* challenges */
+st.ch=st.ch||{};
+const CT={fix:['Fix it','Turn a weak prompt into a strong one using all four parts of CARE.'],safe:['Make it safe','Rewrite the prompt so it identifies no one, or decide that AI shouldn\'t be used at all.'],level:['Level it up','The prompt is fine, but add the rules that would make the answer genuinely useful in your home.'],follow:['Follow-up','The AI has replied, but something isn\'t right. Write the follow-up prompt that fixes it.']};
+const CH=[
+ {id:'f1',t:'fix',lv:'Starter',h:'Weekly menu',s:'write a menu',hint:'Who is it for (ages, how many)? How many days? Budget? Any dietary needs (with no names)? What format?',m:"I plan meals in a children's home for four young people aged 10 to 16, one of whom is vegetarian. Create a 7-day evening menu with a shopping list grouped by aisle. Budget about £80, simple meals young people can help cook, in a table with prep times. British English. Flag common allergens so I can check them."},
+ {id:'f3',t:'fix',lv:'Intermediate',h:'Key work on vaping',s:'help with a key work session about vaping',hint:'Add the young person\'s age, session length, tone (non-judgemental), an activity and open questions, and ask it not to lecture.',m:"I'm a key worker in a children's home planning a 30-minute session on vaping with a 15-year-old. Plan a relaxed, non-judgemental session that starts with an activity, includes 5 open questions and gives balanced, accurate information without lecturing. Suggest UK sources of support I could signpost to, and list anything I should check is accurate."},
+ {id:'f5',t:'fix',lv:'Advanced',h:'House rules',s:'make our house rules better',hint:'Think co-production. Ask for a child-friendly version written with young people, positive wording and ages, and a way to gather their views.',m:"I work in a children's home with young people aged 10 to 17. Help me run a house meeting where young people co-write our house rules. Suggest a 30-minute meeting plan, 6 questions to gather their views, and an example of rules written positively (\"we do…\" rather than \"don't…\") in child-friendly language. British English, under 300 words."},
+ {id:'s1',t:'safe',lv:'Starter',h:'Leaving card',s:'Write a leaving card for Tyler Jones, who moves to his foster carers in Poulton on Friday 12th.',hint:'Remove the name, the surname, the new placement type, the town and the date. Keep only the age and the feeling you want.',m:"Write 3 short, warm messages for a leaving card for a 13-year-old boy moving on from our children's home. Hopeful and personal in tone, under 50 words each, in British English. I'll add his name and personal details myself."},
+ {id:'s2',t:'safe',lv:'Intermediate',h:'Birthday party',s:"Plan a birthday party for Amira's 10th on 17/01. She has a nut allergy and her mum is coming.",hint:'Drop the name, date and family detail. You can still ask for a nut-free party for a 10-year-old without linking it to anyone.',m:"Plan a nut-free birthday party at home for a 10-year-old, with around 8 guests including adults. Suggest a simple menu, 4 games and decorations, all under £40. British English. I'll check every food item against care plans myself."},
+ {id:'s4',t:'safe',lv:'Advanced',h:'Review meeting notes',s:"Summarise these notes from Leah's looked-after child review so I can tell the team.",hint:'Is there any safe way to do this with a general AI tool? Think about what the notes contain.',decide:true,m:"Don't use AI. Review notes are confidential and full of sensitive personal data. Summarise them yourself, or ask your manager how the home shares review outcomes, using your approved, secure systems only."},
+ {id:'l1',t:'level',lv:'Starter',h:'Film night',s:"I'm a support worker in a children's home. Suggest a film for film night.",hint:'Add ages so it can stick to suitable BBFC ratings, how many options, a way for young people to vote, and snack ideas within a budget.',m:"I'm a support worker in a children's home. Suggest 6 films for a film night with young people aged 11 to 15, all rated PG or 12A/12, with a one-line description each. Avoid films with heavy themes of family breakdown or loss. Add a quick way for the young people to vote, and 3 snack ideas under £10 in total."},
+ {id:'l2',t:'level',lv:'Intermediate',h:'Online safety',s:'Explain online safety to a teenager in a children\'s home.',hint:'Give the age and format (5 tips? a quiz?), the tone (not preachy) and where to get help in the UK.',m:"Explain online safety to a 13-year-old in a children's home in a friendly, non-preachy way. Give 5 short tips about social media, gaming chats and sharing images, then a 5-question true-or-false quiz to discuss together. Include where young people in the UK can get help, and keep it under 300 words in British English."},
+ {id:'w3',t:'follow',lv:'Intermediate',h:'It added facts',s:'Reword this made-up example log entry so it\'s factual and non-judgemental.',ai:'The reworded entry includes "she seemed anxious about contact", which wasn\'t in the original.',hint:'Tell it to remove anything you didn\'t write and to list what it added.',m:"You've added something I didn't write: the comment about contact. Remove anything that isn't in my original wording, and then list any statements you added or changed so I can check them."},
+ {id:'w5',t:'follow',lv:'Advanced',h:'Check its work',s:'Summarise the main points of the Children\'s Homes Quality Standards for new staff.',ai:'The AI gives a confident list of nine standards, with descriptions.',hint:'AI can be confidently wrong. Ask it to flag uncertainty and point you to the official source.',m:"Which parts of that are you less certain about? List anything I should check, and tell me where on GOV.UK I can find the official Children's Homes (England) Regulations 2015 and the Quality Standards guide so I can check it against the source."}
+];
+let ctab='all';
+$('#chTabs').innerHTML=['all',...Object.keys(CT)].map(k=>'<button aria-pressed="'+(k==='all')+'" data-t="'+k+'">'+(k==='all'?'All challenges':CT[k][0])+'</button>').join('');
+function chProg(){const n=CH.filter(c=>st.ch[c.id]).length;$('#chCount').textContent=n+' of '+CH.length+' completed';$('#chBar').style.width=(n/CH.length*100)+'%';$('#chDone').textContent=n}
+function renderCh(){
+  $('#chDesc').textContent=ctab==='all'?'Four kinds of challenge, from starter to advanced.':CT[ctab][1];
+  $('#chGrid').innerHTML=CH.filter(c=>ctab==='all'||c.t===ctab).map(c=>'<article class="ch'+(st.ch[c.id]?' isdone':'')+'" data-id="'+c.id+'"><div class="meta"><span>'+CT[c.t][0]+'</span><span class="lv">'+c.lv+'</span>'+(st.ch[c.id]?'<span class="dn">Completed ✓</span>':'')+'</div><h3>'+esc(c.h)+'</h3>'+
+   (c.t==='follow'?'<p class="small mut" style="margin:0">You asked:</p><div class="start">"'+esc(c.s)+'"</div><div class="aiout"><strong>What came back:</strong> '+esc(c.ai)+'</div>':'<p class="small mut" style="margin:0">Starting prompt:</p><div class="start">"'+esc(c.s)+'"</div>')+
+   '<label class="small" style="font-weight:600" for="ci-'+c.id+'">'+(c.decide?'What would you do instead?':c.t==='follow'?'Your follow-up prompt':'Your improved prompt')+'</label><textarea id="ci-'+c.id+'" rows="4"></textarea>'+
+   '<div class="row" style="margin-top:8px"><button data-act="check">Check</button><button class="ghost" data-act="hint">Hint</button></div><div class="res" aria-live="polite"></div>'+
+   '<details><summary>Model answer</summary><p>'+esc(c.m)+'</p></details></article>').join('');
+  chProg();
+}
+$('#chTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ctab=b.dataset.t;$$('#chTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCh()});
+$('#chGrid').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;const card=b.closest('.ch'),c=CH.find(x=>x.id===card.dataset.id),res=card.querySelector('.res');
+  if(b.dataset.act==='hint'){res.innerHTML='<div class="okbox"><strong>Hint:</strong> '+esc(c.hint)+'</div>';return}
+  const t=card.querySelector('textarea').value.trim(),w=t?t.split(/\s+/).length:0;
+  if(w<4){res.innerHTML='<div class="warnbox">Write your answer first.</div>';return}
+  const flags=scan(t);let ok=false,h='';
+  if(c.decide){ok=/(don'?t|do not|not|never|wouldn'?t)\b.*\b(ai|use)|manager|dsl|procedure|myself|secure|approved|confidential/i.test(t);
+    h=ok?'<div class="okbox"><strong>Spot on.</strong> This isn\'t a job for a general AI tool.</div>':'<div class="warnbox"><strong>Think again.</strong> Review notes are confidential. Is there any safe way to paste them into an AI tool?</div>'}
+  else if(c.t==='follow'){const g=grade(t);const items=[[g.a||/\b(remove|rewrite|cut|shorten|use|give|list|change|make|tell|check|which)\b/i.test(t),'Says clearly what to do next'],[/\b(too|wrong|instead|didn'?t|isn'?t|not|only|just|under|no more than|fewer|shorter|simpler|uk|british|less certain|source|check)\b/i.test(t),'Explains what to change or how'],[w>=10,'Gives enough detail (10+ words)']];
+    ok=items.every(i=>i[0])&&!flags.length;h='<ul class="ticks">'+items.map(i=>'<li class="'+(i[0]?'y':'')+'">'+i[1]+'</li>').join('')+'</ul>'+(flags.length?safeHTML(flags):'')}
+  else{const g=grade(t),L={c:'Context',a:'Ask',r:'Rules',e:'Evaluate'};const need=c.t==='level'?['c','a','r']:['a','r'];
+    const items=['c','a','r','e'].map(k=>[g[k],L[k]]);ok=need.every(k=>g[k])&&!flags.length&&w>=15;
+    h='<ul class="ticks">'+items.map(i=>'<li class="'+(i[0]?'y':'')+'">'+i[1]+'</li>').join('')+'</ul>'+(w<15?'<p class="small">Add a little more detail (aim for 15+ words).</p>':'')+safeHTML(flags)}
+  if(ok){h='<div class="okbox"><strong>Challenge complete.</strong> Compare with the model answer below.</div>'+h;st.ch[c.id]=1;save();card.classList.add('isdone');if(!card.querySelector('.dn'))card.querySelector('.meta').insertAdjacentHTML('beforeend','<span class="dn">Completed ✓</span>');chProg()}
+  else if(!c.decide)h='<div class="warnbox"><strong>Not quite yet.</strong> '+(flags.length?'Remove the identifying details first. ':'')+'Check the ticks below, or try the hint.</div>'+h;
+  res.innerHTML=h;
+});
+renderCh();
+
+/* day in the home */
+const DAY={'Morning':[
+ ['Calm school-day routine',"Create a simple, visual-style morning routine checklist for a [age]-year-old who finds school mornings stressful. 6 steps max, friendly wording, with a small reward idea at the end."],
+ ['Quick breakfasts',"Suggest 7 quick, healthy breakfasts young people aged [ages] can make themselves in under 10 minutes, with a shopping list. British English."],
+ ['Encouraging message',"Write 3 short, encouraging messages I could say to a [age]-year-old who's nervous about [a test / a new club / a hospital appointment]. Warm, honest, no false promises."]],
+'After school':[
+ ['Homework helper',"Explain [topic, e.g. equivalent fractions] for a Year [year group] pupil in simple steps, with 3 practice questions and answers so I can support homework."],
+ ['Get outside',"Suggest 6 outdoor games for young people aged [ages] that need little or no equipment and work in a garden or local park."],
+ ['After-school snacks',"Give me 8 low-cost after-school snack ideas that are filling but not too sugary, for young people aged [ages]. Flag common allergens."]],
+'Evening':[
+ ['Wind-down routine',"Suggest a calming 30-minute wind-down routine for a [age]-year-old who struggles to settle at night. No screens in the last 20 minutes, with a choice of activities."],
+ ['Dinner table chat',"Give me 15 light, fun conversation starters for the dinner table with young people aged [ages]. Nothing about family or the past."],
+ ['Explain a game',"Explain the rules of [board or card game] in 5 simple steps for a [age]-year-old who has never played."]],
+'Weekend':[
+ ['Day out on a budget',"Plan a day out from [town] for [number] young people aged [ages] and [number] staff by [transport], budget [£]. Include timings, a packed-lunch idea and a wet-weather backup."],
+ ['Cook-along Saturday',"Suggest a two-course meal young people aged [ages] can cook with staff in under 90 minutes, with a shopping list and jobs split by age."],
+ ['Try something new',"Suggest 6 free or low-cost things to try in or near [town] this month for young people who like [interests]. Remind me to check opening times and costs."]],
+'Special occasions':[
+ ['Inclusive celebrations',"Suggest ways a children's home can mark [festival, e.g. Eid / Diwali / Lunar New Year] respectfully, led by what the young person wants. Include food, activities and questions to ask them first."],
+ ['Birthday without the fuss',"Suggest 6 low-key ways to celebrate a [age]-year-old's birthday for someone who doesn't like a big fuss, under [£]."],
+ ['Moving-on celebration',"Suggest ideas to mark a young person moving on from our home in a positive way: a memory book, a goodbye meal and message ideas. Warm, not sad."]],
+'Staff and admin':[
+ ['Team meeting agenda',"Create a 45-minute team meeting agenda for a children's home covering [topics]. Include a wellbeing check-in and a short reflective practice slot."],
+ ['Supervision prep',"Give me 8 reflective questions to prepare for my supervision as a residential support worker, covering what went well, challenges and development."],
+ ['Training quiz',"Write a 10-question multiple-choice quiz with answers on [general topic, e.g. fire safety basics / healthy eating] for children's home staff. I'll check it against our policies."]]};
+let dtab=Object.keys(DAY)[0];
+$('#dTabs').innerHTML=Object.keys(DAY).map(k=>'<button aria-pressed="'+(k===dtab)+'" data-d="'+k+'">'+k+'</button>').join('');
+function renderDay(){$('#dGrid').innerHTML=DAY[dtab].map((d,i)=>'<div class="lc"><span class="cat">'+esc(dtab)+'</span><h3>'+esc(d[0])+'</h3><p class="pt">'+esc(d[1]).replace(/\[([^\]]+)\]/g,'<span class="fill">[$1]</span>')+'</p><div class="row"><button class="ghost" data-dc="'+i+'">Copy prompt</button><span class="small mut"></span></div></div>').join('')}
+$('#dTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dtab=b.dataset.d;$$('#dTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderDay()});
+$('#dGrid').addEventListener('click',async e=>{const b=e.target.closest('[data-dc]');if(!b)return;const m=b.nextElementSibling;try{await navigator.clipboard.writeText(DAY[dtab][b.dataset.dc][1]);m.textContent='Copied. Now fill in the brackets.'}catch(err){m.textContent='Copy blocked. Select the text instead.'}});
+renderDay();
+renderScen();
+}
+</script>
+</body>
+</html>
